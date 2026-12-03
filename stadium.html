@@ -277,9 +277,20 @@ fileInput.onchange=async()=>{
 };
 async function initialize(){
   try{
-    rig=Object.fromEntries(await Promise.all(Object.entries(parts).map(async([key,path])=>[key,await loadAsset(root+path)])));
-    const original=await Promise.all(players.map(r=>loadAsset(root+'heads/h0'+r.lane+'.webp')));
-    if(!fromAtlas){faces=original;status.textContent='기본 선수 파츠';}
+    const equipment=Promise.all(Object.entries(parts).map(async([key,path])=>[key,await loadAsset(root+path)]));
+    const roster=Promise.all(players.map(r=>image('assets/runtime/olympics/athlete-0'+r.lane+'.png')))
+      .then(heads=>({heads,custom:true}))
+      .catch(async()=>({
+        heads:await Promise.all(players.map(r=>loadAsset(root+'heads/h0'+r.lane+'.webp'))),
+        custom:false
+      }));
+    const [loaded,initialRoster]=await Promise.all([equipment,roster]);
+    rig=Object.fromEntries(loaded);
+    if(!fromAtlas){
+      faces=initialRoster.heads;
+      fromAtlas=initialRoster.custom;
+      status.textContent=fromAtlas?'':'풋살 원본 얼굴로 표시 중';
+    }
   }catch{status.textContent='선수 파츠를 불러오지 못했습니다';}
 }
 stadium();
