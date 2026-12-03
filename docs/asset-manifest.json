@@ -1,0 +1,496 @@
+{
+  "source": "Alix1211/Gaia_foot",
+  "ref": "46c0306b5eb92a5012d11a0b19dff3c5b7a479f3",
+  "files": [
+    {
+      "path": "assets/runtime/futsal/heads/h01.webp",
+      "sha": "6b188fcd78c0bc469356034a40193d0f7304e9a2",
+      "size": 45994
+    },
+    {
+      "path": "assets/runtime/futsal/heads/h02.webp",
+      "sha": "4997be477cbef40dfdbc7fb8de5f50f2e200d2ef",
+      "size": 38942
+    },
+    {
+      "path": "assets/runtime/futsal/heads/h03.webp",
+      "sha": "e139521d5554ead4f71848c44f3e8a34fea33793",
+      "size": 39238
+    },
+    {
+      "path": "assets/runtime/futsal/heads/h04.webp",
+      "sha": "43fc95f01d0719b3941fd3e59add41c45e2ece9d",
+      "size": 42018
+    },
+    {
+      "path": "assets/runtime/futsal/heads/h05.webp",
+      "sha": "039b3f82bebe8bad9e6a8eb43600ee7008ce5976",
+      "size": 36972
+    },
+    {
+      "path": "assets/runtime/futsal/heads/h06.webp",
+      "sha": "5fdaa7ed93d6e05ab912bdb4b28d84b30a88e1df",
+      "size": 51118
+    },
+    {
+      "path": "assets/runtime/futsal/heads/h07.webp",
+      "sha": "834c76561fb02f15fd290e2655008b1f29f8d23f",
+      "size": 33192
+    },
+    {
+      "path": "assets/runtime/futsal/heads/h08.webp",
+      "sha": "b4131aacedbd8170f243aa87339a1e364397fc4c",
+      "size": 45152
+    },
+    {
+      "path": "assets/runtime/futsal/heads/h09.webp",
+      "sha": "a9292f8140f995133aa90fc70b4a51784a696c8a",
+      "size": 53976
+    },
+    {
+      "path": "assets/runtime/futsal/heads/h10.webp",
+      "sha": "1025c92f938ac393e876bb38cffeda36beefb29d",
+      "size": 31690
+    },
+    {
+      "path": "assets/runtime/futsal/heads/h11.webp",
+      "sha": "cb554e48865394598f4c116e78a827db446e7042",
+      "size": 43604
+    },
+    {
+      "path": "assets/runtime/futsal/heads/h12.webp",
+      "sha": "1983ac57410d7208519678b8665cbba57dddf9c8",
+      "size": 41152
+    },
+    {
+      "path": "assets/runtime/futsal/heads/h13.webp",
+      "sha": "f23745ef90a8aac4949d9b65fe29210c1b183a2f",
+      "size": 42904
+    },
+    {
+      "path": "assets/runtime/futsal/heads/h14.webp",
+      "sha": "088479c3211e1db922a94dfe214a2ceb8c4dcbca",
+      "size": 31290
+    },
+    {
+      "path": "assets/runtime/futsal/heads/h15.webp",
+      "sha": "c9c5444cdaf628938d2b3b68751d4ab35cda2c33",
+      "size": 45144
+    },
+    {
+      "path": "assets/runtime/futsal/heads/h16.webp",
+      "sha": "9045fd97ca9010da40df29f76366413eb690a9de",
+      "size": 47132
+    },
+    {
+      "path": "assets/runtime/futsal/heads/h17.webp",
+      "sha": "c6ef19454784966093da0572bc0acb99cd177b8b",
+      "size": 29588
+    },
+    {
+      "path": "assets/runtime/futsal/heads/h18.webp",
+      "sha": "705b043a5396df95a30e65c1c50b20368a0bc7c6",
+      "size": 48784
+    },
+    {
+      "path": "assets/runtime/futsal/heads/h19.webp",
+      "sha": "91ab5e5d09503d7bf5160862cd6997b1eb2c123f",
+      "size": 41020
+    },
+    {
+      "path": "assets/runtime/futsal/heads/h20.webp",
+      "sha": "50e2f7747893ffab0d59d3954fd632b09b1d58af",
+      "size": 45522
+    },
+    {
+      "path": "assets/runtime/futsal/heads/h21.webp",
+      "sha": "eb51e080d76f09b85488861d7d753c1c25eda87f",
+      "size": 33522
+    },
+    {
+      "path": "assets/runtime/futsal/heads/h22.webp",
+      "sha": "1d054bb0a2eb707169195c04e164a8455ce1c95f",
+      "size": 35916
+    },
+    {
+      "path": "assets/runtime/futsal/heads/h23.webp",
+      "sha": "871cb79025fe5a73336cdaf9b4c6e4504f300ba2",
+      "size": 42010
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/ART/shoeL.webp",
+      "sha": "81708ea58e3ed98eff3fed11638ba4866d14f457",
+      "size": 31142
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/ART/shoeR.webp",
+      "sha": "9e62067a8308478458d23e1eef09519a52a9befa",
+      "size": 30822
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/ART/torso.webp",
+      "sha": "eca6d2c72461db480779752b917d25c83e9191d4",
+      "size": 74314
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/ATH/shoeL.webp",
+      "sha": "70e131b917b6aadffcede62aeed7aff180daddb4",
+      "size": 28796
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/ATH/shoeR.webp",
+      "sha": "54e0b8c4732e4fbf40ca768c2b7518e2d995a15e",
+      "size": 28768
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/ATH/torso.webp",
+      "sha": "d114ab8237f559b60a7c8731c791adcf96e93a55",
+      "size": 68962
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/AUR/shoeL.webp",
+      "sha": "58e6a431bd9046000ca88ff1b97a9d0ffe3b9618",
+      "size": 34904
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/AUR/shoeR.webp",
+      "sha": "9609fa5fa5bb685aaa5d995bbefb789283bcd67e",
+      "size": 34718
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/AUR/torso.webp",
+      "sha": "94ace0c8ce3d234cc88da19f2747751d47e87052",
+      "size": 84706
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/BLU/shoeL.webp",
+      "sha": "a90f8349b2c6a681a0d630fb51de952cfbe4825e",
+      "size": 31168
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/BLU/shoeR.webp",
+      "sha": "8597790f12ca61bbde55748b1ff70bd493afb38e",
+      "size": 31642
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/BLU/torso.webp",
+      "sha": "b48b9d1dbfa36022ebcc797189956b5b29053541",
+      "size": 75970
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/DEM/shoeL.webp",
+      "sha": "39e5ff15210d3d4bb3c6373cf435aeb9a56f19d1",
+      "size": 33966
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/DEM/shoeR.webp",
+      "sha": "ddeb3bbba68479699b52c1a9d4f99198390aadb4",
+      "size": 33650
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/DEM/torso.webp",
+      "sha": "5b81232c819ae678a4847cf5a287cf84ce033007",
+      "size": 84238
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/HES/shoeL.webp",
+      "sha": "a507422257e251db345e0e4ad6b99802aadd8522",
+      "size": 33454
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/HES/shoeR.webp",
+      "sha": "02a6519740ef4d3def2bf135af899bb2a417f412",
+      "size": 33472
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/HES/torso.webp",
+      "sha": "e95c8740e58f3382d4550886aabe060f45e8f23b",
+      "size": 82580
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/IRIS/shoeL.webp",
+      "sha": "06e304c5b7703f12c9350a08619fa6388f4d2aba",
+      "size": 35702
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/IRIS/shoeR.webp",
+      "sha": "25917c5531d4577d6dc4515438a5f83b035de8f4",
+      "size": 35988
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/IRIS/torso.webp",
+      "sha": "fcc0b47460cf245ba9071ec19ac5d3803ac3bec4",
+      "size": 88024
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/NIKE/shoeL.webp",
+      "sha": "059f2185da8fa174768f5f4e19ba77ad436fcdc0",
+      "size": 30252
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/NIKE/shoeR.webp",
+      "sha": "ef478e9ad27182ec757740b8b340fed16b22e9b6",
+      "size": 29200
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/NIKE/torso.webp",
+      "sha": "7deeb780386b2ef416df8e44167c76d242612004",
+      "size": 74088
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/RED/shoeL.webp",
+      "sha": "36b9832b005bd0a69c173df3cf2b07b180fdf74c",
+      "size": 32468
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/RED/shoeR.webp",
+      "sha": "62cba5b3c7c4fc9cc83fff67474d1c37cd637013",
+      "size": 32526
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/RED/torso.webp",
+      "sha": "8033964fc426b6bc108aab9a66137934434dcadb",
+      "size": 75150
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/SEL/shoeL.webp",
+      "sha": "689e1da6174d35380c5585d7a4cc68b508ffcb81",
+      "size": 33324
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/SEL/shoeR.webp",
+      "sha": "806881bad5c99fd42c912fb6e2d21d9698c8466c",
+      "size": 33506
+    },
+    {
+      "path": "assets/runtime/futsal/kits/field/SEL/torso.webp",
+      "sha": "63d8918369e6b8152c7692b32b7905fcc081b35f",
+      "size": 79502
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/ART/shoeL.webp",
+      "sha": "aca35194bbd081b7efb5d56a1644e6aac1c3f2d1",
+      "size": 32810
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/ART/shoeR.webp",
+      "sha": "1a7176e6ec388707f484fe16665df87c6d8dd607",
+      "size": 32190
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/ART/torso.webp",
+      "sha": "f33a6955dbf730f0e18f6ea1baf19a6c4d8b4d58",
+      "size": 74498
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/ATH/shoeL.webp",
+      "sha": "c4d8a099787dc3dc88df6ca8ab48a6e40ccf7489",
+      "size": 33148
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/ATH/shoeR.webp",
+      "sha": "111be29955aa4f460f40b0e7fb8dfb43997ca30d",
+      "size": 32888
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/ATH/torso.webp",
+      "sha": "5950647527b17258d6878ea5f0c69a3bd6678e7d",
+      "size": 76380
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/AUR/shoeL.webp",
+      "sha": "c181076de000f2297c2d361ca0bb0ccaa9a97d7d",
+      "size": 31986
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/AUR/shoeR.webp",
+      "sha": "a130866a4ef1d076cf544d6876f5e48b2e8eec66",
+      "size": 32196
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/AUR/torso.webp",
+      "sha": "88d3f6086d8c231e21750bf5371c372060f7d575",
+      "size": 73852
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/BLU/shoeL.webp",
+      "sha": "e93dff17d205c0c47dbdd5089b61f7d8ad0ee5ae",
+      "size": 33056
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/BLU/shoeR.webp",
+      "sha": "479ac41545c14b830cf8e2951d84eade6d4f0568",
+      "size": 33134
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/BLU/torso.webp",
+      "sha": "a53faa00996276996118f107ababf73dee98d804",
+      "size": 74804
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/DEM/shoeL.webp",
+      "sha": "737f0ca5720954e8e636fec249d4e8a7fba83cf2",
+      "size": 30254
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/DEM/shoeR.webp",
+      "sha": "2b8dd21e16ff6e4a7b87472053afeae96dc55437",
+      "size": 30530
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/DEM/torso.webp",
+      "sha": "cdb5cd1f66fdf90475b11912245d36ba086a6ac4",
+      "size": 74712
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/HES/shoeL.webp",
+      "sha": "b034a3470f8201c85d4ce738ea580ff2456de206",
+      "size": 32256
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/HES/shoeR.webp",
+      "sha": "da65a3c316ed0618a91e9865502ea7321c47145c",
+      "size": 32480
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/HES/torso.webp",
+      "sha": "e8746bf43e30d518b421e58a2a659c153d71124a",
+      "size": 79318
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/IRIS/shoeL.webp",
+      "sha": "ebb4691c09d7153ff0b8cd23df06024143394659",
+      "size": 32502
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/IRIS/shoeR.webp",
+      "sha": "4104c5b41354a2785d45da4a919372a341eda09a",
+      "size": 32202
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/IRIS/torso.webp",
+      "sha": "e56d88bf242e4d1b6b4f009c5f0cb2e480eb987c",
+      "size": 81378
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/NIKE/shoeL.webp",
+      "sha": "0164f17f286b634d6e06e31b73ec12ae7a90c0e6",
+      "size": 32800
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/NIKE/shoeR.webp",
+      "sha": "de6a541a03f701b15b71a725ebc763bd5917d8bf",
+      "size": 32604
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/NIKE/torso.webp",
+      "sha": "deb7c06938e01ee1c4d6dc525fecfda85916b11a",
+      "size": 76504
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/RED/shoeL.webp",
+      "sha": "6528ee9e1a69a318bbbcae589aca7df2fa988ff5",
+      "size": 33368
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/RED/shoeR.webp",
+      "sha": "c02d50cc379f2396ec422eccee3664dc5b539141",
+      "size": 33248
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/RED/torso.webp",
+      "sha": "3ebf9dd06de886858a09cd8b366efcfe7ba17294",
+      "size": 74704
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/SEL/shoeL.webp",
+      "sha": "3f444e29a8f032a4286fbef175d9cb2a95bce56a",
+      "size": 30716
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/SEL/shoeR.webp",
+      "sha": "98f642d42b3bdd9c70838e8641b9f4e45836e226",
+      "size": 30950
+    },
+    {
+      "path": "assets/runtime/futsal/kits/keeper/SEL/torso.webp",
+      "sha": "68ed30780f855aaf0262eff7c4e8a792b41d5f6a",
+      "size": 76526
+    },
+    {
+      "path": "assets/runtime/futsal/parts/handL.webp",
+      "sha": "a598e7d9ce7924299a11f77d999c2d14c1b81f80",
+      "size": 22138
+    },
+    {
+      "path": "assets/runtime/futsal/parts/handR.webp",
+      "sha": "ff1fce32d45e95fd9ed56e243d99243e949af601",
+      "size": 21412
+    },
+    {
+      "path": "assets/runtime/futsal/parts/shoeL.webp",
+      "sha": "fb599fb70f0713c991af6fa9cd8d5530f6b5e02f",
+      "size": 33042
+    },
+    {
+      "path": "assets/runtime/futsal/parts/shoeR.webp",
+      "sha": "24b20a5c827b91e70c33ea81fbfc56e51d6e2ed9",
+      "size": 32344
+    },
+    {
+      "path": "assets/runtime/futsal/parts/torso.webp",
+      "sha": "13cfdf387d4bd6839bb91d3d4da0530265f3e879",
+      "size": 80880
+    },
+    {
+      "path": "assets/runtime/teams/ART_logo.webp",
+      "sha": "f2d0a4cc8ff9f2f8249a7ed7fcd79b3af3c48d55",
+      "size": 7356
+    },
+    {
+      "path": "assets/runtime/teams/ATH_logo.webp",
+      "sha": "ba65069a9a4773944cd07d9ca6b30c14e544a73a",
+      "size": 8070
+    },
+    {
+      "path": "assets/runtime/teams/AUR_logo.webp",
+      "sha": "0c231fe64819425ae2081cc8ec6b85ca01b594d7",
+      "size": 8894
+    },
+    {
+      "path": "assets/runtime/teams/BLU_logo.webp",
+      "sha": "64e01160fd74ac4a0efb89d3446007d3fa8453cb",
+      "size": 7500
+    },
+    {
+      "path": "assets/runtime/teams/DEM_logo.webp",
+      "sha": "4648e5319ad78a614c2b97b6c17936786941b231",
+      "size": 9062
+    },
+    {
+      "path": "assets/runtime/teams/HES_logo.webp",
+      "sha": "cc3c838d5f8db35745c76034c7f0333e0aab08ea",
+      "size": 9506
+    },
+    {
+      "path": "assets/runtime/teams/IRIS_logo.webp",
+      "sha": "a712a78ccedbdfddba51eb97827c3626dfeb91b8",
+      "size": 7558
+    },
+    {
+      "path": "assets/runtime/teams/NIKE_logo.webp",
+      "sha": "ff7c8a9db4a1da2041740391d83c19652f8ec663",
+      "size": 9452
+    },
+    {
+      "path": "assets/runtime/teams/RED_logo.webp",
+      "sha": "92aa2ca2e4efa9f22825e028b02da27ba43c672f",
+      "size": 6348
+    },
+    {
+      "path": "assets/runtime/teams/SEL_logo.webp",
+      "sha": "67caf50caecb404262027466d0e7ec50a1710a44",
+      "size": 8802
+    }
+  ]
+}
