@@ -10,6 +10,7 @@ if [[ -f ../web/index.html ]]; then
   cp ../web/index.html "$work/assets/index.html"
 else
   cat ../web/index.html.gz.part-* | gzip -dc > "$work/assets/index.html"
+  python3 ../web/update_r60.py "$work/assets/index.html"
 fi
 "$tools/aapt2" compile --dir res -o "$work/res.zip"
 "$tools/aapt2" link -o "$work/game.apk" -I "$platform" --manifest AndroidManifest.xml --min-sdk-version 26 --target-sdk-version 35 --version-code "$VERSION_CODE" --version-name "1.0.$VERSION_CODE" -A "$work/assets" "$work/res.zip"
