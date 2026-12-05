@@ -133,9 +133,31 @@ def update_play_controls(source):
     return source
 
 
+def fix_technique_purchase_layout(source):
+    css = """
+/* Keep the purchase action visible when the technique list fills its card. */
+#panel .abilityDetail:has(> .abilityEffect > .techniqueUnlock){
+  justify-content:flex-start;padding-top:2.15cqw;padding-bottom:2.55cqw;gap:.42cqw;
+}
+#panel .abilityDetail:has(> .abilityEffect > .techniqueUnlock) > .menuKicker,
+#panel .abilityDetail:has(> .abilityEffect > .techniqueUnlock) > h3{flex:0 0 auto}
+#panel .abilityDetail:has(> .abilityEffect > .techniqueUnlock) > h3{min-height:3.25cqw;padding-block:.36cqw}
+#panel .abilityDetail:has(> .abilityEffect > .techniqueUnlock) > .abilityEffect{
+  flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;align-content:start;gap:.28cqw;
+}
+#panel .abilityDetail:has(> .abilityEffect > .techniqueUnlock) > .abilityEffect > div{padding-block:.3cqw;line-height:1.2}
+#panel .abilityDetail:has(> .abilityEffect > .techniqueUnlock) > .abilityEffect > .menuKicker{padding-block:.25cqw}
+#panel .abilityDetail:has(> .abilityEffect > .techniqueUnlock) > .purchase{
+  flex:0 0 auto;align-self:center;margin-top:.12cqw;min-height:30px;height:max(30px,3.65cqw);
+}
+"""
+    return replace_once(source, "</style>", css + "\n</style>")
+
+
 if __name__ == "__main__":
     game_path = Path(sys.argv[1])
     source = update_rush_extreme(game_path.read_text(encoding="utf-8"))
     source = update_vibration(source)
     source = update_play_controls(source)
+    source = fix_technique_purchase_layout(source)
     game_path.write_text(update_chapter_presentation(source), encoding="utf-8")
