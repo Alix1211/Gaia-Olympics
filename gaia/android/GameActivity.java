@@ -4,12 +4,14 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.DownloadManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import java.util.Collections;
 import android.webkit.*;
+import android.window.OnBackInvokedDispatcher;
 import java.io.*;
 import java.net.*;
 import org.json.JSONObject;
@@ -53,8 +55,21 @@ public final class GameActivity extends Activity {
                 return null;
             }
         });
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::handleGameBack);
+        }
         web.loadUrl(GAME);
         new Thread(this::checkRelease,"release-check").start();
+    }
+
+    @Override
+    public void onBackPressed() {
+        handleGameBack();
+    }
+
+    private void handleGameBack() {
+        web.evaluateJavascript("window.gaiaHandleBack?.()", null);
     }
 
     public final class GameHaptics {
