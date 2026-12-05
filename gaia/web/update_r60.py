@@ -70,6 +70,11 @@ def update_rush_extreme(source):
 
 
 def update_vibration(source):
+    source = replace_once(
+        source,
+        "gameVibrate(18);playSample(kindOfImpact(),.72);",
+        "gameVibrate(heavy?18:80);playSample(kindOfImpact(),.72);",
+    )
     source = replace_once(source, "function gameVibrate(pattern){\n  if(pattern===0||preferences.vibration){try{navigator.vibrate?.(pattern);}catch{}}\n}", "const nativeHaptics=window.GaiaHaptics;\nconst vibrationAvailable=nativeHaptics\n  ? nativeHaptics.isAvailable()\n  : typeof navigator.vibrate==='function';\nfunction gameVibrate(pattern){\n  if(!vibrationAvailable||(pattern!==0&&!preferences.vibration))return;\n  try{\n    if(nativeHaptics)nativeHaptics.play(String(pattern));\n    else navigator.vibrate(pattern);\n  }catch{}\n}")
     return replace_once(
         source,
