@@ -1,6 +1,8 @@
 from pathlib import Path
 import sys
 
+from chapter_presentation import update_chapter_presentation
+
 
 def replace_once(source, old, new):
     if source.count(old) != 1:
@@ -135,4 +137,5 @@ if __name__ == "__main__":
     game_path = Path(sys.argv[1])
     source = update_rush_extreme(game_path.read_text(encoding="utf-8"))
     source = update_vibration(source)
-    game_path.write_text(update_play_controls(source), encoding="utf-8")
+    source = update_play_controls(source)
+    game_path.write_text(update_chapter_presentation(source), encoding="utf-8")
