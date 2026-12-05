@@ -69,6 +69,16 @@ def update_rush_extreme(source):
     return source
 
 
+def update_vibration(source):
+    source = replace_once(source, "function gameVibrate(pattern){\n  if(pattern===0||preferences.vibration){try{navigator.vibrate?.(pattern);}catch{}}\n}", "const nativeHaptics=window.GaiaHaptics;\nconst vibrationAvailable=nativeHaptics\n  ? nativeHaptics.isAvailable()\n  : typeof navigator.vibrate==='function';\nfunction gameVibrate(pattern){\n  if(!vibrationAvailable||(pattern!==0&&!preferences.vibration))return;\n  try{\n    if(nativeHaptics)nativeHaptics.play(String(pattern));\n    else navigator.vibrate(pattern);\n  }catch{}\n}")
+    return replace_once(
+        source,
+        "vibToggle.disabled=typeof navigator.vibrate!=='function';",
+        "vibToggle.disabled=!vibrationAvailable;",
+    )
+
+
 if __name__ == "__main__":
     game_path = Path(sys.argv[1])
-    game_path.write_text(update_rush_extreme(game_path.read_text(encoding="utf-8")), encoding="utf-8")
+    source = update_rush_extreme(game_path.read_text(encoding="utf-8"))
+    game_path.write_text(update_vibration(source), encoding="utf-8")
