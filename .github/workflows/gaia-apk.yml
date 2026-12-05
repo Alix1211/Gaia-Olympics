@@ -17,7 +17,16 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Install Android SDK
+        run: |
+          sdk="$RUNNER_TEMP/gaia-android-sdk"
+          mkdir -p "$sdk/platforms" "$sdk/build-tools"
+          curl --fail --silent --show-error --location --retry 3 https://dl.google.com/android/repository/platform-35_r02.zip -o "$RUNNER_TEMP/platform.zip"
+          curl --fail --silent --show-error --location --retry 3 https://dl.google.com/android/repository/build-tools_r35_linux.zip -o "$RUNNER_TEMP/build-tools.zip"
+          unzip -q "$RUNNER_TEMP/platform.zip" -d "$sdk/platforms"
+          unzip -q "$RUNNER_TEMP/build-tools.zip" -d "$sdk/build-tools"
+          mv "$sdk/build-tools/android-15" "$sdk/build-tools/35.0.0"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
       - name: Build signed APK
         env:
           GAIA_SIGNING_PASSWORD: ${{ secrets.GAIA_SIGNING_PASSWORD }}
