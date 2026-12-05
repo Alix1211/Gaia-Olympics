@@ -4,9 +4,14 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.DownloadManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import java.util.Collections;
 import android.webkit.*;
+import android.window.OnBackInvokedDispatcher;
 import java.io.*;
 import java.net.*;
 import org.json.JSONObject;
@@ -15,6 +20,8 @@ public final class GameActivity extends Activity {
     private static final String GAME = "https://gaia.invalid/index.html";
     private static final String REPO = "Alix1211/Gaia-Olympics";
     private WebView web;
+    private Vibrator vibrator;
+    private boolean foreground;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -26,6 +33,8 @@ public final class GameActivity extends Activity {
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
+        vibrator = getSystemService(Vibrator.class);
+        web.addJavascriptInterface(new GameHaptics(), "GaiaHaptics");
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
@@ -33,7 +42,12 @@ public final class GameActivity extends Activity {
             }
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
                 if (GAME.equals(r.getUrl().toString())) {
-                    try { return new WebResourceResponse("text/html","utf-8",getAssets().open("index.html")); }
+                    try {
+                        return new WebResourceResponse("text/html", "utf-8", 200, "OK",
+                            Collections.singletonMap("Content-Security-Policy",
+                                "frame-src 'none'; object-src 'none'; base-uri 'none'"),
+                            getAssets().open("index.html"));
+                    }
                     catch (IOException ignored) { }
                 }
                 if ("https".equals(r.getUrl().getScheme()) || "http".equals(r.getUrl().getScheme()))
@@ -41,8 +55,55 @@ public final class GameActivity extends Activity {
                 return null;
             }
         });
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::handleGameBack);
+        }
         web.loadUrl(GAME);
         new Thread(this::checkRelease,"release-check").start();
+    }
+
+    @Override
+    public void onBackPressed() {
+        handleGameBack();
+    }
+
+    private void handleGameBack() {
+        web.evaluateJavascript("window.gaiaHandleBack?.()", null);
+    }
+
+    public final class GameHaptics {
+        @JavascriptInterface
+        public boolean isAvailable() {
+            return vibrator != null && vibrator.hasVibrator();
+        }
+
+        @JavascriptInterface
+        public void play(String pattern) {
+            if (!isAvailable() || pattern == null || pattern.length() > 32) return;
+            if ("0".equals(pattern)) {
+                runOnUiThread(() -> vibrator.cancel());
+                return;
+            }
+            String[] parts = pattern.split(",", -1);
+            if (parts.length > 7) return;
+            long[] timings = new long[parts.length + 1];
+            try {
+                for (int i = 0; i < parts.length; i++) {
+                    long duration = Long.parseLong(parts[i]);
+                    if (duration < 1 || duration > 500) return;
+                    timings[i + 1] = duration;
+                }
+            } catch (NumberFormatException ignored) {
+                return;
+            }
+            VibrationEffect effect = parts.length == 1
+                ? VibrationEffect.createOneShot(timings[1], VibrationEffect.DEFAULT_AMPLITUDE)
+                : VibrationEffect.createWaveform(timings, -1);
+            runOnUiThread(() -> {
+                if (foreground) vibrator.vibrate(effect);
+            });
+        }
     }
 
     private void checkRelease() {
@@ -84,6 +145,18 @@ public final class GameActivity extends Activity {
         catch(RuntimeException e) { android.widget.Toast.makeText(this,"다운로드를 시작할 수 없습니다.",1).show(); }
     }
 
-    @Override protected void onPause(){web.onPause();web.pauseTimers();super.onPause();}
-    @Override protected void onResume(){super.onResume();web.resumeTimers();web.onResume();}
+    @Override protected void onPause() {
+        foreground = false;
+        if (vibrator != null) vibrator.cancel();
+        web.onPause();
+        web.pauseTimers();
+        super.onPause();
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        foreground = true;
+        web.resumeTimers();
+        web.onResume();
+    }
 }
