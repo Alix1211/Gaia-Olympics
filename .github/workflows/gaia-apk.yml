@@ -1,0 +1,42 @@
+name: Gaia Android release
+on:
+  push:
+    branches: [main]
+    paths: ['gaia/**', '.github/workflows/gaia-apk.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: gaia-android
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Build signed APK
+        env:
+          GAIA_SIGNING_PASSWORD: ${{ secrets.GAIA_SIGNING_PASSWORD }}
+          GAIA_SIGNING_KEY_B64: ${{ secrets.GAIA_SIGNING_KEY_B64 }}
+          VERSION_CODE: ${{ github.run_number }}
+        run: |
+          test -n "$GAIA_SIGNING_KEY_B64" || { echo "::error::Register GAIA_SIGNING_KEY_B64 as an Actions secret"; exit 1; }
+          umask 077
+          export GAIA_SIGNING_KEY="$RUNNER_TEMP/gaia-release.p12"
+          trap 'rm -f "$GAIA_SIGNING_KEY"' EXIT
+          printf '%s' "$GAIA_SIGNING_KEY_B64" | base64 --decode > "$GAIA_SIGNING_KEY"
+          bash gaia/android/build.sh
+      - name: Publish APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="gaia-${GITHUB_RUN_NUMBER}"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --draft --title "가이아와 같이 · 1.0.${GITHUB_RUN_NUMBER}" --notes "Android 설치 및 업데이트용 서명 APK"
+          fi
+          gh release upload "$tag" gaia/android/build/Gaia.apk --clobber
+          gh release edit "$tag" --draft=false --latest
